@@ -1,0 +1,11 @@
+sudo mn --topo single,2 --switch ovsk --controller none
+
+sudo ovs-ofctl del-flows s1
+
+sudo ovs-ofctl add-flow s1 "priority=100,idle_timeout=30,in_port=1,actions=output:2"
+
+sudo ovs-ofctl add-flow s1 "priority=100,idle_timeout=30,in_port=2,actions=output:1"
+
+sudo ovs-ofctl dump-flows s1
+
+h1 ping h2
